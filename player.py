@@ -2,10 +2,11 @@ import pygame
 
 class Player():
     #Creating Player
-    def __init__(self):
+    def __init__(self, type):
         #Load Player Image and Set Size of it
         width = 60
         height = 60
+        self.type = type
 
         self.image = pygame.Surface([width, height])
         player_original_image = pygame.image.load("./Sprites/PlayerModel.png")
@@ -87,12 +88,20 @@ class Player():
 
     def handle_updates(self):
         keys = pygame.key.get_pressed()
-        if keys[pygame.K_w]:
-            self.jump()
-        if keys[pygame.K_a]:
-            self.vx-=0.2
-        if keys[pygame.K_d]:
-            self.vx+=0.2
+        if self.type == "WASD":
+            if keys[pygame.K_w]:
+                self.jump()
+            if keys[pygame.K_a]:
+                self.vx-=0.2
+            if keys[pygame.K_d]:
+                self.vx+=0.2
+        if self.type == "ARROW":
+            if keys[pygame.K_UP]:
+                self.jump()
+            if keys[pygame.K_LEFT]:
+                self.vx-=0.2
+            if keys[pygame.K_RIGHT]:
+                self.vx+=0.2
 
     #Jump
     def jump(self):
