@@ -36,6 +36,9 @@ class Player():
         self.rect.x += round(self.vx)
         self.rect.y += self.vy
 
+        self.vx = min(self.vx, 5)
+        self.vy = min(self.vy, 5)
+
         
 
         self.vy+=0.2
@@ -78,6 +81,10 @@ class Player():
                         self.rect.bottom = block.rect.top
                         self.on_floor = True
                         self.vy = 0
+                    elif self.vy < 0:
+                        # Hitting bottom
+                        self.rect.top = block.rect.bottom
+                        self.vy -= self.vy/1.5
 
 
                     
