@@ -62,10 +62,12 @@ class main:
                 diff = player.rect.right - 500
                 player.rect.right = 500
                 current_level.shift_world(-diff)
+                player2.rect.x -= diff
             if player.rect.left <= 120:
                 diff = 120 - player.rect.left
                 player.rect.left = 120
                 current_level.shift_world(diff)
+                player2.rect.x += diff
                 
             #Next Level
             current_position = player.rect.x + current_level.world_shift
