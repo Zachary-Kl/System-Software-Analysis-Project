@@ -38,6 +38,8 @@ class Player():
 
         self.vx = min(self.vx, 5)
         self.vy = min(self.vy, 5)
+        self.vx = max(self.vx, -5)
+        self.vy = max(self.vy, -5)
 
         
 
