@@ -20,7 +20,8 @@ class main:
         size = [XScale, YScale]
         screen = pygame.display.set_mode(size)
         pygame.display.set_caption('Platformer')
-        player = Player()
+        player = Player("WASD")
+        player2 = Player("ARROW")
 
         #Level Import
         level_list = []
@@ -49,9 +50,11 @@ class main:
             
                 #Movement Key Presses
             player.handle_updates()
+            player2.handle_updates()
             menu.update()
             
             player.update(current_level.platform_list)
+            player2.update(current_level.platform_list)
             current_level.update()
             
             #Move Map if close to sides
@@ -75,6 +78,7 @@ class main:
                     
             current_level.draw(screen)
             player.draw(screen)
+            player2.draw(screen)
             menu.draw(screen)
 
             clock.tick(60)
