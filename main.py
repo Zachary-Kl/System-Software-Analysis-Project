@@ -20,75 +20,100 @@ class main:
         size = [XScale, YScale]
         screen = pygame.display.set_mode(size)
         pygame.display.set_caption('Platformer')
-        player = Player("WASD")
-        player2 = Player("ARROW")
-
-        #Level Import
-        level_list = []
-        level_list.append(Level_Test_1(player, XScale, YScale))
-        level_list.append(Level_Test_2(player, XScale, YScale))
-        current_level_no = 0
-        current_level = level_list[current_level_no]
-
-        player.rect.x = 340
-        player.rect.y = YScale - player.rect.height
-
-        running = True
-        clock = pygame.time.Clock()
-
-        menu = Menu(self)
+        self.GameRun = False
+        self.MainMenu = True
         
-        #Main Program
-        while running:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    running = False
+        if self.MainMenu == True:
+            clock = pygame.time.Clock()
+            menu = Menu(self)
+            running = True
+            original_image = pygame.image.load("./Sprites/Background.png").convert_alpha()
+            background_image = pygame.transform.scale(original_image, (XScale, YScale))
+            screen.blit(background_image, (0,0))
+            while running == True and self.MainMenu == True:
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        running = False
+                menu.update()
+                menu.draw(screen)
+                clock.tick(60)                
+                pygame.display.flip()
+            
+        
+        if self.GameRun == True:
+            player = Player("WASD")
+            player2 = Player("ARROW")
 
-                if pygame.key.get_pressed()[pygame.K_ESCAPE]:
-                    # menu
-                    menu.toggle()
-            
-                #Movement Key Presses
-            player.handle_updates()
-            player2.handle_updates()
-            menu.update()
-            
-            player.update(current_level.platform_list)
-            player2.update(current_level.platform_list)
-            current_level.update()
-            
-            #Move Map if close to sides
-            if player.rect.right >= 500:
-                diff = player.rect.right - 500
-                player.rect.right = 500
-                current_level.shift_world(-diff)
-                player2.rect.x -= diff
-            if player.rect.left <= 120:
-                diff = 120 - player.rect.left
-                player.rect.left = 120
-                current_level.shift_world(diff)
-                player2.rect.x += diff
+            #Level Import
+            level_list = []
+            level_list.append(Level_Test_1(player, XScale, YScale))
+            level_list.append(Level_Test_2(player, XScale, YScale))
+            current_level_no = 0
+            current_level = level_list[current_level_no]
+
+            player.rect.x = 340
+            player.rect.y = YScale - player.rect.height
+
+            running = True
+            clock = pygame.time.Clock()
+
+            menu = Menu(self)
+            menu.toggle()
+            #Main Program
+            while running:
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        running = False
+
+                    if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+                        # menu
+                        menu.toggle()
                 
-            #Next Level
-            current_position = player.rect.x + current_level.world_shift
-            if current_position < current_level.level_limit:
-                player.rect.x = 120
-                if current_level_no < len(level_list)-1:
-                    current_level_no += 1
-                    current_level = level_list[current_level_no]
-                    player.level = current_level
+                    #Movement Key Presses
+                player.handle_updates()
+                player2.handle_updates()
+                menu.update()
+                
+                player.update(current_level.platform_list)
+                player2.update(current_level.platform_list)
+                current_level.update()
+                
+                #Move Map if close to sides
+                if player.rect.right >= 500:
+                    diff = player.rect.right - 500
+                    player.rect.right = 500
+                    current_level.shift_world(-diff)
+                    player2.rect.x -= diff
+                if player.rect.left <= 120:
+                    diff = 120 - player.rect.left
+                    player.rect.left = 120
+                    current_level.shift_world(diff)
+                    player2.rect.x += diff
                     
-            current_level.draw(screen)
-            player.draw(screen)
-            player2.draw(screen)
-            menu.draw(screen)
+                #Next Level
+                current_position = player.rect.x + current_level.world_shift
+                if current_position < current_level.level_limit:
+                    player.rect.x = 120
+                    if current_level_no < len(level_list)-1:
+                        current_level_no += 1
+                        current_level = level_list[current_level_no]
+                        player.level = current_level
+                        
+                current_level.draw(screen)
+                player.draw(screen)
+                player2.draw(screen)
+                menu.draw(screen)
 
-            clock.tick(60)
-            pygame.display.flip()
+                clock.tick(60)
+                pygame.display.flip()
         pygame.quit()
 
     def switchScreen(self, screen):
         self.current_screen = screen
+
+    def startGame(self):
+        self.MainMenu = False
+        self.GameRun = True
 
 
 if __name__ == "__main__":
