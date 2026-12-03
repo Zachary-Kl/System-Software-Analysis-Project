@@ -129,8 +129,8 @@ class Player2():
         self.type = type
 
         self.image = pygame.Surface([width, height])
-        player_original_image = pygame.image.load("./Sprites/PlayerModel2.png")
-        player_image = pygame.transform.scale(player_original_image, (width, height))
+        player_original_image2 = pygame.image.load("./Sprites/PlayerModel2.png")
+        player_image = pygame.transform.scale(player_original_image2, (width, height))
 
         self.image = player_image
         self.rect = self.image.get_rect()
