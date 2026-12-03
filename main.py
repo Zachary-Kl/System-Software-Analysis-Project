@@ -4,6 +4,7 @@ XScale = 800
 YScale = 600
 
 from player import Player
+from player import Player2
 
 from level import *
 from menu import Menu
@@ -44,7 +45,7 @@ class main:
     def mainGame(self): 
         if self.GameRun == True:
             player = Player("WASD")
-            player2 = Player("ARROW")
+            player2 = Player2("ARROW")
 
             #Level Import
             level_list = []
