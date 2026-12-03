@@ -56,6 +56,8 @@ class main:
 
             player.rect.x = 340
             player.rect.y = YScale - player.rect.height
+            player2.rect.x = 200
+            player2.rect.y = YScale - player.rect.height
 
             running = True
             clock = pygame.time.Clock()
