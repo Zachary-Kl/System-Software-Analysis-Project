@@ -18,28 +18,30 @@ class main:
     def __init__(self):
         pygame.init()
         size = [XScale, YScale]
-        screen = pygame.display.set_mode(size)
+        self.screen = pygame.display.set_mode(size)
         pygame.display.set_caption('Platformer')
         self.GameRun = False
         self.MainMenu = True
-        
+        self.mainMenu()
+
+    def mainMenu(self):
         if self.MainMenu == True:
             clock = pygame.time.Clock()
             menu = Menu(self)
             running = True
             original_image = pygame.image.load("./Sprites/Background.png").convert_alpha()
             background_image = pygame.transform.scale(original_image, (XScale, YScale))
-            screen.blit(background_image, (0,0))
+            self.screen.blit(background_image, (0,0))
             while running == True and self.MainMenu == True:
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         running = False
                 menu.update()
-                menu.draw(screen)
+                menu.draw(self.screen)
                 clock.tick(60)                
                 pygame.display.flip()
             
-        
+    def mainGame(self): 
         if self.GameRun == True:
             player = Player("WASD")
             player2 = Player("ARROW")
@@ -99,10 +101,10 @@ class main:
                         current_level = level_list[current_level_no]
                         player.level = current_level
                         
-                current_level.draw(screen)
-                player.draw(screen)
-                player2.draw(screen)
-                menu.draw(screen)
+                current_level.draw(self.screen)
+                player.draw(self.screen)
+                player2.draw(self.screen)
+                menu.draw(self.screen)
 
                 clock.tick(60)
                 pygame.display.flip()
@@ -112,10 +114,12 @@ class main:
     def startGame(self):
         self.MainMenu = False
         self.GameRun = True
+        self.mainGame()
 
     def stopGame(self):
         self.MainMenu = True
         self.GameRun = False
+        self.mainMenu()
 
 
 if __name__ == "__main__":
