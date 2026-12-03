@@ -108,12 +108,14 @@ class main:
                 pygame.display.flip()
         pygame.quit()
 
-    def switchScreen(self, screen):
-        self.current_screen = screen
 
     def startGame(self):
         self.MainMenu = False
         self.GameRun = True
+
+    def stopGame(self):
+        self.MainMenu = True
+        self.GameRun = False
 
 
 if __name__ == "__main__":
