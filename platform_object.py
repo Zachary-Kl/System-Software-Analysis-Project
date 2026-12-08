@@ -3,9 +3,18 @@ import pygame
 
 #Platform
 class Platform(pygame.sprite.Sprite):
-    def __init__(self, width, height):
+    def __init__(self, width, height, special = None):
         super().__init__()
-        platform_original_image = pygame.image.load("./Sprites/Platform.png")
+        if special == None:
+            platform_original_image = pygame.image.load("./Sprites/Platform.png")
+        else:
+            platform_original_image = pygame.image.load("./Sprites/PlatformSpecial.png")
         platform_image = pygame.transform.scale(platform_original_image, (width, height))
         self.image = platform_image
         self.rect = self.image.get_rect()
+        self.special = special
+
+    def update(self):
+        super().update()
+        if self.special:
+            return self.special
