@@ -7,6 +7,7 @@ from player import Player
 
 from level import *
 from menu import Menu
+import random
 
 
 
@@ -17,7 +18,7 @@ from menu import Menu
 class main:
     def __init__(self):
         pygame.init()
-        self.size = [XScale * 2, YScale]
+        self.size = [XScale*2, YScale]
         self.screen = pygame.display.set_mode(self.size)
         self.screen1 = pygame.Surface((XScale, YScale))
         self.screen2 = pygame.Surface((XScale, YScale))
@@ -26,38 +27,39 @@ class main:
         pygame.display.set_caption('Platformer')
         self.GameRun = False
         self.MainMenu = True
+
         self.mainMenu()
+        
 
     def mainMenu(self):
         if self.MainMenu == True:
             clock = pygame.time.Clock()
             menu = Menu(self)
             running = True
-            original_image = pygame.image.load("./Sprites/Background.png").convert_alpha()
+            original_image = pygame.image.load("./Sprites/title_background.png").convert_alpha()
             background_image = pygame.transform.scale(original_image, self.size)
+            title = pygame.image.load("./Sprites/title.png").convert_alpha()
+            title = pygame.transform.scale(title, (600, 300))
             self.screen.blit(background_image, (0,0))
+            self.screen.blit(title, (200, 100))
             while running == True and self.MainMenu == True:
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         running = False
                 menu.update()
-                menu.draw(self.screen)
+                menu.draw(self.screen, "", "")
                 clock.tick(60)
                 pygame.display.flip()
             
     def mainGame(self):
         if self.GameRun == True:
             level_list = []
-            level_list.append(Level(XScale, YScale, [[210, 30, 450, 570],
-                 [210, 30, 850, 420],
-                 [210, 30, 1000, 520],
-                 [210, 30, 1120, 280],
+            level_list.append(Level(XScale, YScale, [[450, 570],
+                 [850, 420],
+                 [1000, 520],
+                 [1120, 280],
                  ]))
-            level_list.append(Level(XScale, YScale, [[210, 30, 450, 570],
-                 [210, 30, 850, 420],
-                 [210, 30, 1000, 520],
-                 [210, 30, 1120, 280],
-                 ]))
+            level_list.append(Level(XScale, YScale, [[random.randint(200, 1700), random.randint(200, 580)]]))
 
 
 
@@ -104,7 +106,7 @@ class main:
                 self.screen.blit(self.screen1, (0, 0))
                 self.screen.blit(self.screen2, (XScale, 0))
                 pygame.draw.line(self.screen, (0, 0, 0), (XScale, 0), (XScale, YScale), 2)
-                menu.draw(self.screen)
+                menu.draw(self.screen, str(round(player.time, 2)), str(round(player2.time, 2)))
 
                 clock.tick(60)
                 pygame.display.flip()

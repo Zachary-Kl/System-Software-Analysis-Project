@@ -8,9 +8,9 @@ class Menu:
         self.buttons = []
         self.main = main
         self.buttons.append(Button(20, 20, 80, 40, "Start", lambda: self.main.startGame()))
-        self.buttons.append(Button(20, 80, 80, 40, "Menu", lambda: self.main.stopGame()))
-        self.buttons.append(Button(20, 140, 80, 40, "Quit", lambda: pygame.event.post(pygame.event.Event(pygame.QUIT))))
-        
+        self.buttons.append(Button(20, 140, 80, 40, "Menu", lambda: self.main.stopGame()))
+        self.buttons.append(Button(20, 200, 80, 40, "Quit", lambda: pygame.event.post(pygame.event.Event(pygame.QUIT))))
+        self.font = pygame.font.SysFont('Arial', 20)
 
     def toggle(self, isActive = None):
         if isActive == None:
@@ -23,10 +23,15 @@ class Menu:
             button.process()
 
     
-    def draw(self, screen):
+    def draw(self, screen, time1, time2):
         if self.active:
             for button in self.buttons:
                 button.draw(screen)
+        self.timer1 = self.font.render(time1, True, (10, 20, 20))
+        screen.blit(self.timer1, (700, 20))
+        self.timer2 = self.font.render(time2, True, (10, 20, 20))
+        screen.blit(self.timer2, (1500, 20))
+        
 
     def setScreen(self, screen):
         self.main.switchScreen(screen)
@@ -78,4 +83,3 @@ class Button():
                     self.alreadyPressed = True
             else:
                 self.alreadyPressed = False
-

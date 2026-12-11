@@ -7,8 +7,10 @@ class Platform(pygame.sprite.Sprite):
         super().__init__()
         if special == None:
             platform_original_image = pygame.image.load("./Sprites/Platform.png")
-        else:
+        elif special == "next_level":
             platform_original_image = pygame.image.load("./Sprites/PlatformSpecial.png")
+        elif special == "wall":
+            platform_original_image = pygame.image.load("./Sprites/barrier.png")
         platform_image = pygame.transform.scale(platform_original_image, (width, height))
         self.image = platform_image
         self.rect = self.image.get_rect()

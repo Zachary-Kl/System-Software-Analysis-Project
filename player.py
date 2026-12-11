@@ -3,8 +3,8 @@ class Player():
     #Creating Player
     def __init__(self, type, levels):
         #Load Player Image and Set Size of it
-        width = 60
-        height = 60
+        width = 13*2
+        height = 32*2
         self.type = type
 
         self.image = pygame.Surface([width, height])
@@ -14,12 +14,17 @@ class Player():
         self.image = player_image
         self.rect = self.image.get_rect()
         #Set Speed to 0
-        self.vx = -1.0
+        self.vx = 0
         self.vy = 0.0
         self.on_floor = True
+        self.flip = False
+        self.time = 0 
+        self.finished = False
 
         self.current_level = 0
         self.levels = levels
+
+        self.dash_cooldown = 0
 
     def get_level(self):
         return self.levels[self.current_level]
@@ -28,6 +33,11 @@ class Player():
     def update(self, platforms): # in the future, pass the platforms in once and cache it. not good programming but it's fine.
         
         # friction and gravity
+        if self.dash_cooldown > 0:
+            self.dash_cooldown -=1
+
+        if not self.finished:
+            self.time += 1/60 # one frame's worth of time
 
         
 
@@ -37,87 +47,115 @@ class Player():
             else:
                 self.vx = 0
 
-        self.rect.x += round(self.vx)
-        self.rect.y += self.vy
-
-        self.vx = min(self.vx, 5)
+        self.on_floor = False
+        self.vx = max(min(self.vx, 7), -7)
         self.vy = min(self.vy, 15)
-        self.vx = max(self.vx, -5)
 
+        dx = round(self.vx)
+        self.rect.x += dx
+        for block in platforms:
+            if block.special == "next_level" or not self.rect.colliderect(block.rect):
+                continue
 
-        
+            if dx > 0:
+                self.rect.right = block.rect.left
+                self.vx = 0
+            elif dx < 0:
+                self.rect.left = block.rect.right
+                self.vx = 0
 
-        self.vy+=0.2
+        dy = round(self.vy)
+        self.rect.y += dy
+        if self.dash_cooldown <30:
+            self.vy += 0.2
         # hard limit for floor
         if self.rect.bottom>600:
             self.vy=0
             self.rect.bottom = 600
             self.on_floor = True
 
-
-        
-        
-
-        # Collision Detection
         for block in platforms:
-            if self.rect.colliderect(block.rect):
-                if block.special == "next_level":
-                    self.next_level()
-                    continue
+            if not self.rect.colliderect(block.rect):
+                continue
+            if block.special == "next_level":
+                continue
 
-                overlap_left = self.rect.right - block.rect.left
-                overlap_right = block.rect.right - self.rect.left
-                overlap_top = self.rect.bottom - block.rect.top
-                overlap_bottom = block.rect.bottom - self.rect.top
+            if dy > 0:
+                self.rect.bottom = block.rect.top
+                self.on_floor = True
+                self.vy = 0
+            elif dy < 0:
+                self.rect.top = block.rect.bottom
+                self.vy = 0
 
-                overlap_x = min(overlap_left, overlap_right)
-                overlap_y = min(overlap_top, overlap_bottom)
+        if dy >= 0:
+            for block in platforms:
+                if (
+                    block.special != "next_level"
+                    and self.rect.bottom == block.rect.top
+                    and self.rect.right > block.rect.left
+                    and self.rect.left < block.rect.right
+                ):
+                    self.on_floor = True
+                    self.vy = 0
+                    break
 
-                if overlap_x < overlap_y:
-                    # Horizontal collision
-                    if self.vx > 0 and overlap_left<overlap_right:
-                        self.rect.right = block.rect.left+1
-                        self.vx -= self.vx/1.5
-                    elif self.vx < 0:
-                        self.rect.left = block.rect.right-1
-                        self.vx -= self.vx/1.5
-
-
-                else:
-                    # Vertical collision
-                    if self.vy > 0 and overlap_top<overlap_bottom:
-                        # Landing on top
-                        self.rect.bottom = block.rect.top
-                        self.on_floor = True
-                        self.vy = 0
-                    elif self.vy < 0:
-                        # Hitting bottom
-                        self.rect.top = block.rect.bottom+1
-                        self.vy = 0
-
-
-                    
-            
+        for block in platforms:
+            if block.special == "next_level" and self.rect.colliderect(block.rect):
+                previous_level = self.current_level
+                self.next_level()
+                if self.current_level != previous_level:
+                    return
 
     def draw(self, screen, camera_offset=0):
-        screen.blit(self.image, (self.rect.x - camera_offset, self.rect.y))
+        if self.flip:
+            other = pygame.transform.flip(self.image, True, False)
+            screen.blit(other,(self.rect.x - camera_offset, self.rect.y))
+        else:
+            screen.blit(self.image, (self.rect.x - camera_offset, self.rect.y))
 
     def handle_updates(self):
         keys = pygame.key.get_pressed()
         if self.type == "WASD":
             if keys[pygame.K_w]:
                 self.jump()
+            if keys[pygame.K_s]:
+                self.vy+=0.5
             if keys[pygame.K_a]:
+                self.flip = True
                 self.vx-=0.2
             if keys[pygame.K_d]:
+                self.flip = False
                 self.vx+=0.2
+            if keys[pygame.K_LSHIFT]:
+                if self.dash_cooldown==0:
+                    if not self.flip:
+                        self.vx = 12
+                    else:
+                        self.vx = -12
+                    self.vy = 0
+                    self.dash_cooldown = 60
+
         if self.type == "ARROW":
             if keys[pygame.K_UP]:
                 self.jump()
+            if keys[pygame.K_DOWN]:
+                self.vy+=0.5
             if keys[pygame.K_LEFT]:
+                self.flip = True
                 self.vx-=0.2
             if keys[pygame.K_RIGHT]:
+                self.flip = False
                 self.vx+=0.2
+
+            if keys[pygame.K_RSHIFT]:
+                if self.dash_cooldown==0:
+                    if not self.flip:
+                        self.vx = 12
+                    else:
+                        self.vx = -12
+                    self.vy = 0
+                    self.dash_cooldown = 60
 
     #Jump
     def jump(self):
@@ -127,10 +165,12 @@ class Player():
 
     def next_level(self):
         try:
-            if self.levels[self.current_level+1]:
+            if self.current_level == len(self.levels)-1:
+                self.finished = True
+                return
+            elif self.levels[self.current_level+1]:
                 self.current_level += 1
-                self.rect.x=0
-
+                self.rect.x=64
         except:
             print("im failing")
             pass
