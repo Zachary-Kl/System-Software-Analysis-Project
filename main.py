@@ -2,15 +2,6 @@
 import pygame
 XScale = 800
 YScale = 600
-minheight = 490
-height1 = 450
-height2 = 410
-height3 = 370
-height4 = 330
-height5 = 290
-maxheight = 250
-platformdistance = 300
-
 
 from player import Player
 
@@ -19,7 +10,27 @@ from menu import Menu
 import random
 
 
-
+def create_random_level(XScale, Yscale):
+    minheight = 490
+    height1 = 450
+    height2 = 410
+    height3 = 370
+    height4 = 330
+    height5 = 290
+    maxheight = 250
+    platformdistance = 300
+    return [[250, 450],
+    [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
+    [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
+    [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
+    [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
+    [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
+    [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
+    [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
+    [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
+    [17*platformdistance, minheight],
+    [17*platformdistance, height2],
+    ]
 
         
     
@@ -63,136 +74,11 @@ class main:
     def mainGame(self):
         if self.GameRun == True:
             level_list = []
-            #Level 1
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height3,height2)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height3,height2)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(height3,height2)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height3,height2)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
-            #Level 2
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
-            #Level 3
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
-            #Level 4
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(maxheight,height4)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
-            #Level 5
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
-            #Level 6
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
-            #Level 7
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
-            #Level 8
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
-            #Level 9
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
-            #Level 10
-            level_list.append(Level(XScale, YScale, [[250, 450],
-                 [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
-                 [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
-                 [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
-                 [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
-                 [random.randint(9*platformdistance,10*platformdistance), random.randint(height5,height4)],
-                 [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
-                 [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
-                 [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-                 [17*platformdistance, minheight],
-                 [17*platformdistance, height2],
-                 ]))
+            for i in range(10):
+                level_list.append(Level(XScale, YScale, create_random_level(XScale, YScale)))
+            
+
+
 
 
             player = Player("WASD", level_list)
