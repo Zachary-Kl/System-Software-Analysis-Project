@@ -135,6 +135,12 @@ class Player():
                         self.vx = -12
                     self.vy = 0
                     self.dash_cooldown = 60
+                    
+            if keys[pygame.K_r]:
+                self.rect.x = 340
+                self.rect.bottom = 400
+
+
 
         if self.type == "ARROW":
             if keys[pygame.K_UP]:
@@ -156,6 +162,10 @@ class Player():
                         self.vx = -12
                     self.vy = 0
                     self.dash_cooldown = 60
+                    
+            if keys[pygame.K_l]:
+                self.rect.x = 340
+                self.rect.bottom = 400
 
     #Jump
     def jump(self):
