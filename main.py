@@ -20,7 +20,7 @@ def create_random_level(XScale, Yscale):
     maxheight = 250
     platformdistance = 300
     return [[250, 450],
-    [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
+    [random.randint(platformdistance,2*platformdistance), 450],
     [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
     [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
     [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
