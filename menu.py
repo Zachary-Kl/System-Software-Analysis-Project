@@ -23,7 +23,7 @@ class Menu:
             button.process()
 
     
-    def draw(self, screen, time1, time2):
+    def draw(self, screen, time1, time2, level1=None, level2=None):
         if self.active:
             for button in self.buttons:
                 button.draw(screen)
@@ -31,6 +31,12 @@ class Menu:
         screen.blit(self.timer1, (700, 20))
         self.timer2 = self.font.render(time2, True, (10, 20, 20))
         screen.blit(self.timer2, (1500, 20))
+        if level1 is not None:
+            self.level1 = self.font.render(f"Level: {level1}", True, (10, 20, 20))
+            screen.blit(self.level1, (700, 50))
+        if level2 is not None:
+            self.level2 = self.font.render(f"Level: {level2}", True, (10, 20, 20))
+            screen.blit(self.level2, (1500, 50))
         
 
     def setScreen(self, screen):
