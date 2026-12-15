@@ -8,8 +8,8 @@ class Menu:
         self.buttons = []
         self.main = main
         self.buttons.append(Button(20, 20, 80, 40, "Start", lambda: self.main.startGame()))
-        self.buttons.append(Button(20, 140, 80, 40, "Menu", lambda: self.main.stopGame()))
-        self.buttons.append(Button(20, 200, 80, 40, "Quit", lambda: pygame.event.post(pygame.event.Event(pygame.QUIT))))
+        self.buttons.append(Button(20, 80, 80, 40, "Menu", lambda: self.main.stopGame()))
+        self.buttons.append(Button(20, 140, 80, 40, "Quit", lambda: pygame.event.post(pygame.event.Event(pygame.QUIT))))
         self.font = pygame.font.SysFont('Arial', 20)
 
     def toggle(self, isActive = None):
