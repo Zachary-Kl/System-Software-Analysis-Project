@@ -11,7 +11,6 @@ import random
 from particles import particle_handler
 
 def create_random_level(XScale, Yscale):
-    minheight = 490
     height1 = 450
     height2 = 410
     height3 = 370
@@ -20,7 +19,6 @@ def create_random_level(XScale, Yscale):
     maxheight = 250
     platformdistance = 300
     return [[250, 450],
-    [random.randint(platformdistance,2*platformdistance), random.randint(400,500)],
     [random.randint(3*platformdistance,4*platformdistance), random.randint(height2,height1)],
     [random.randint(5*platformdistance,6*platformdistance), random.randint(height3,height2)],
     [random.randint(7*platformdistance,8*platformdistance), random.randint(height4,height3)],
@@ -28,7 +26,6 @@ def create_random_level(XScale, Yscale):
     [random.randint(11*platformdistance,12*platformdistance), random.randint(maxheight,height5)],
     [random.randint(13*platformdistance,14*platformdistance), random.randint(height3,height2)],
     [random.randint(15*platformdistance,16*platformdistance), random.randint(height4,height3)],
-    [17*platformdistance, minheight],
     [17*platformdistance, height2],
     ]
 
@@ -133,7 +130,13 @@ class main:
                 self.screen.blit(self.screen1, (0, 0))
                 self.screen.blit(self.screen2, (XScale, 0))
                 pygame.draw.line(self.screen, (0, 0, 0), (XScale, 0), (XScale, YScale), 2)
-                menu.draw(self.screen, str(round(player.time, 2)), str(round(player2.time, 2)))
+                menu.draw(
+                    self.screen,
+                    str(round(player.time, 2)),
+                    str(round(player2.time, 2)),
+                    player.current_level + 1,
+                    player2.current_level + 1,
+                )
 
                 clock.tick(60)
                 pygame.display.flip()
