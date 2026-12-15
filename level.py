@@ -9,9 +9,9 @@ class Level():
         self.x = x
         self.y = y
         original_image = pygame.image.load("./Sprites/Background.png").convert_alpha()
-        self.background_image = pygame.transform.scale(original_image, (self.x, self.y))
+        self.background_image = pygame.transform.scale(original_image, (self.x*2, self.y))
 
-        farthest = 0
+        self.farthest = 0
 
         #Platform Locations
         level = info
@@ -19,7 +19,7 @@ class Level():
             block = Platform(400, 100)
             block.rect.x = platform[0]
             block.original = block.rect.x
-            farthest = max(platform[0]+400, farthest)
+            self.farthest = max(platform[0]+400, self.farthest)
             block.rect.y = platform[1]
             self.platform_list.add(block)
 
@@ -31,14 +31,14 @@ class Level():
 
         for i in range(10):
             wall = Platform(64, 64, "wall")
-            wall.rect.x = farthest + 200
+            wall.rect.x = self.farthest + 200
             wall.rect.y = i+(63*i)
             self.platform_list.add(wall)
 
         
 
         a = Platform(100, 100, "next_level")
-        a.rect.x = farthest + 150
+        a.rect.x = self.farthest + 150
         a.original = a.rect.x
         a.rect.y = 500
         self.platform_list.add(a)
@@ -53,8 +53,10 @@ class Level():
 
         
     def draw(self, screen, player):
-        screen.blit(self.background_image, (0, 0))
+        
         camera_offset = player.rect.centerx - screen.get_width() // 2
+        screen.fill((95, 205, 228))
+        screen.blit(self.background_image, (-camera_offset*(screen.get_width()/self.farthest), 0))
         for platform in self.platform_list:
             screen.blit(platform.image, (platform.rect.x - camera_offset, platform.rect.y))
         

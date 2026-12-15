@@ -1,11 +1,13 @@
 import pygame
 class Player():
     #Creating Player
-    def __init__(self, type, levels):
+    def __init__(self, type, levels, particles):
         #Load Player Image and Set Size of it
         width = 13*2
         height = 32*2
         self.type = type
+
+        self.particles = particles
 
         self.image = pygame.Surface([width, height])
         player_original_image = pygame.image.load("./Sprites/PlayerModel.png")
@@ -30,7 +32,7 @@ class Player():
         return self.levels[self.current_level]
         
     #Player Movement
-    def update(self, platforms): # in the future, pass the platforms in once and cache it. not good programming but it's fine.
+    def update(self, platforms, frames): # in the future, pass the platforms in once and cache it. not good programming but it's fine.
         
         # friction and gravity
         if self.dash_cooldown > 0:
@@ -44,6 +46,8 @@ class Player():
         if self.on_floor:
             if abs(self.vx) > 0.0001:
                 self.vx = self.vx/1.05
+                if frames%3==0:
+                    self.particles.create_particle((self.rect.centerx, self.rect.bottom), (106, 190, 48))
             else:
                 self.vx = 0
 
@@ -68,6 +72,8 @@ class Player():
         self.rect.y += dy
         if self.dash_cooldown <30:
             self.vy += 0.2
+        else:
+            self.particles.create_particle((self.rect.centerx, self.rect.centery), (255, 255, 255))
         # hard limit for floor
         if self.rect.bottom>600:
             self.vy=0
@@ -135,10 +141,15 @@ class Player():
                         self.vx = -12
                     self.vy = 0
                     self.dash_cooldown = 60
+
+                    for i in range(10):
+                        self.particles.create_particle((self.rect.centerx, self.rect.centery), (255, 255, 255))
                     
             if keys[pygame.K_r]:
                 self.rect.x = 340
                 self.rect.bottom = 400
+                self.vx = 0
+                self.vy = 0
 
 
 
@@ -162,10 +173,15 @@ class Player():
                         self.vx = -12
                     self.vy = 0
                     self.dash_cooldown = 60
+
+                    for i in range(10):
+                        self.particles.create_particle((self.rect.centerx, self.rect.centery), (255, 255, 255))
                     
             if keys[pygame.K_l]:
                 self.rect.x = 340
                 self.rect.bottom = 400
+                self.vx = 0
+                self.vy = 0
 
     #Jump
     def jump(self):

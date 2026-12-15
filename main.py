@@ -8,7 +8,7 @@ from player import Player
 from level import *
 from menu import Menu
 import random
-
+from particles import particle_handler
 
 def create_random_level(XScale, Yscale):
     minheight = 490
@@ -72,22 +72,26 @@ class main:
                 pygame.display.flip()
             
     def mainGame(self):
+        frames = 0
         if self.GameRun == True:
             level_list = []
             for i in range(10):
                 level_list.append(Level(XScale, YScale, create_random_level(XScale, YScale)))
             
 
+            
+            particles1 = particle_handler()
+            particles2 = particle_handler()
 
-
-
-            player = Player("WASD", level_list)
-            player2 = Player("ARROW", level_list)
+            player = Player("WASD", level_list, particles1)
+            player2 = Player("ARROW", level_list, particles2)
 
             player.rect.x = 340
             player.rect.y = YScale - player.rect.height
             player2.rect.x = player.rect.x
             player2.rect.y = player.rect.y
+
+            
 
             running = True
             clock = pygame.time.Clock()
@@ -96,6 +100,7 @@ class main:
             menu.toggle()
             #Main Program
             while running:
+                frames += 1
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         running = False
@@ -108,9 +113,11 @@ class main:
                 player.handle_updates()
                 player2.handle_updates()
                 menu.update()
+                particles1.update()
+                particles2.update()
                 
-                player.update(player.get_level().platform_list)
-                player2.update(player2.get_level().platform_list)
+                player.update(player.get_level().platform_list, frames)
+                player2.update(player2.get_level().platform_list, frames)
                 player.get_level().update()
                 player2.get_level().update()
 
@@ -121,6 +128,8 @@ class main:
                 player2.get_level().draw(self.screen2, player2)
                 player.draw(self.screen1, player.rect.centerx - XScale // 2)
                 player2.draw(self.screen2, player2.rect.centerx - XScale // 2)
+                particles1.draw(self.screen1, player.rect.centerx - XScale // 2)
+                particles2.draw(self.screen2, player2.rect.centerx - XScale // 2)
                 self.screen.blit(self.screen1, (0, 0))
                 self.screen.blit(self.screen2, (XScale, 0))
                 pygame.draw.line(self.screen, (0, 0, 0), (XScale, 0), (XScale, YScale), 2)
