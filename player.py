@@ -60,6 +60,8 @@ class Player():
         for block in platforms:
             if block.special == "next_level" or not self.rect.colliderect(block.rect):
                 continue
+            if block.special == "decor":
+                continue
 
             if dx > 0:
                 self.rect.right = block.rect.left
@@ -84,6 +86,8 @@ class Player():
             if not self.rect.colliderect(block.rect):
                 continue
             if block.special == "next_level":
+                continue
+            if block.special == "decor":
                 continue
 
             if dy > 0:
@@ -197,6 +201,8 @@ class Player():
             elif self.levels[self.current_level+1]:
                 self.current_level += 1
                 self.rect.x=64
+                for i in range(20):
+                    self.particles.create_particle((self.rect.centerx, self.rect.centery), (27, 27, 166))
         except:
             print("im failing")
             pass
