@@ -1,6 +1,6 @@
 from platform_object import Platform
 import pygame
-
+import random
 
 #Level Loader
 class Level():
@@ -13,7 +13,6 @@ class Level():
         platform_size = (400, 100)
         lower_platform_image = pygame.image.load("./Sprites/lower_platform.png").convert_alpha()
         self.lower_platform_image = pygame.transform.scale(lower_platform_image, platform_size)
-
         self.farthest = 0
 
         #Platform Locations
@@ -31,6 +30,15 @@ class Level():
                 lower_block = Platform(platform_size[0], lower_height, "lower_platform")
                 lower_block.rect.topleft = (block.rect.x, block.rect.bottom)
                 self.platform_list.add(lower_block)
+
+            # add grass randomly
+
+            for i in range(5):
+                if random.randint(1, 3) == 3:
+                    decor = Platform(32*2, 32*2, "decor", random.choice(["grass", "flower", "short_grass"]))
+                    decor.rect.bottom = block.rect.top
+                    decor.rect.centerx = block.rect.centerx + (random.randint(0, 300) - 150)
+                    self.platform_list.add(decor)
 
         for i in range(10):
             wall = Platform(64, 64, "wall")
@@ -81,7 +89,3 @@ class Level():
             if platform.special != "lower_platform":
                 screen.blit(platform.image, (platform.rect.x - camera_offset, platform.rect.y))
         
-
-
-
-
