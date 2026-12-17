@@ -2,9 +2,9 @@
 import pygame
 XScale = 800
 YScale = 600
+chosen_level_amount = 10
 
 from player import Player
-
 from level import *
 from menu import Menu
 import random
@@ -44,8 +44,22 @@ class main:
         pygame.display.set_caption('Platformer')
         self.GameRun = False
         self.MainMenu = True
+        self.completion_popup = self.create_completion_popup()
 
         self.mainMenu()
+
+    def create_completion_popup(self):
+        popup_pre = pygame.image.load("./Sprites/Completion.png")
+        popup = pygame.transform.scale(popup_pre, (400, 400))
+        return popup
+
+    def draw_completion_popups(self, player1, player2):
+        if player1.finished:
+            rect = self.completion_popup.get_rect(center=(XScale // 2, YScale // 2))
+            self.screen.blit(self.completion_popup, rect)
+        if player2.finished:
+            rect = self.completion_popup.get_rect(center=(XScale + XScale // 2, YScale // 2))
+            self.screen.blit(self.completion_popup, rect)
         
 
     def mainMenu(self):
@@ -60,10 +74,11 @@ class main:
             self.screen.blit(background_image, (0,0))
             self.screen.blit(title, (200, 100))
             while running == True and self.MainMenu == True:
-                for event in pygame.event.get():
+                events = pygame.event.get()
+                for event in events:
                     if event.type == pygame.QUIT:
                         running = False
-                menu.update()
+                menu.update(events)
                 menu.draw(self.screen, "", "")
                 clock.tick(60)
                 pygame.display.flip()
@@ -72,7 +87,7 @@ class main:
         frames = 0
         if self.GameRun == True:
             level_list = []
-            for i in range(10):
+            for i in range(chosen_level_amount):
                 level_list.append(Level(XScale, YScale, create_random_level(XScale, YScale)))
             
 
@@ -98,7 +113,8 @@ class main:
             #Main Program
             while running:
                 frames += 1
-                for event in pygame.event.get():
+                events = pygame.event.get()
+                for event in events:
                     if event.type == pygame.QUIT:
                         running = False
 
@@ -109,7 +125,7 @@ class main:
                     #Movement Key Presses
                 player.handle_updates()
                 player2.handle_updates()
-                menu.update()
+                menu.update(events)
                 particles1.update()
                 particles2.update()
                 
@@ -137,6 +153,7 @@ class main:
                     player.current_level + 1,
                     player2.current_level + 1,
                 )
+                self.draw_completion_popups(player, player2)
 
                 clock.tick(60)
                 pygame.display.flip()
@@ -147,6 +164,14 @@ class main:
         self.MainMenu = False
         self.GameRun = True
         self.mainGame()
+
+    def set_chosen_level_amount(self, amount):
+        global chosen_level_amount
+        if amount >= 1:
+            chosen_level_amount = amount
+
+    def get_chosen_level_amount(self):
+        return chosen_level_amount
 
     def stopGame(self):
         self.MainMenu = True
