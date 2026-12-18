@@ -10,6 +10,7 @@ from menu import Menu
 import random
 from particles import particle_handler
 
+#Creates a random level
 def create_random_level(XScale, Yscale):
     height1 = 450
     height2 = 410
@@ -33,6 +34,7 @@ def create_random_level(XScale, Yscale):
     
 #Main Program
 class main:
+    #Starts the program
     def __init__(self):
         pygame.init()
         self.size = [XScale*2, YScale]
@@ -53,6 +55,8 @@ class main:
         popup = pygame.transform.scale(popup_pre, (400, 400))
         return popup
 
+    
+    
     def draw_completion_popups(self, player1, player2):
         if player1.finished:
             rect = self.completion_popup.get_rect(center=(XScale // 2, YScale // 2))
@@ -82,7 +86,8 @@ class main:
                 menu.draw(self.screen, "", "")
                 clock.tick(60)
                 pygame.display.flip()
-            
+
+    #The game engine
     def mainGame(self):
         frames = 0
         if self.GameRun == True:
