@@ -32,7 +32,7 @@ class Player():
         return self.levels[self.current_level]
         
     #Player Movement
-    def update(self, platforms, frames): # in the future, pass the platforms in once and cache it. not good programming but it's fine.
+    def update(self, platforms, frames):
         
         # friction and gravity
         if self.dash_cooldown > 0:
