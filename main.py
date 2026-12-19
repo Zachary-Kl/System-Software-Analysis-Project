@@ -51,8 +51,8 @@ class main:
         self.mainMenu()
 
     def create_completion_popup(self):
-        popup_pre = pygame.image.load("./Sprites/Completion.png")
-        popup = pygame.transform.scale(popup_pre, (400, 400))
+        popup_pre = pygame.image.load("./Sprites/finish.png")
+        popup = pygame.transform.scale(popup_pre, (800, 600))
         return popup
 
     
