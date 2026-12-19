@@ -31,7 +31,7 @@ class Level():
                 lower_block.rect.topleft = (block.rect.x, block.rect.bottom)
                 self.platform_list.add(lower_block)
 
-            # add grass randomly
+            # add grass randomly on platforms
 
             for i in range(5):
                 if random.randint(1, 3) == 3:
@@ -39,6 +39,14 @@ class Level():
                     decor.rect.bottom = block.rect.top
                     decor.rect.centerx = block.rect.centerx + (random.randint(0, 300) - 150)
                     self.platform_list.add(decor)
+
+        # add grass randomly on floor
+        for i in range(self.farthest//64):
+            if random.randint(1, 3) == 3:
+                decor = Platform(32*2, 32*2, "decor", random.choice(["grass", "flower", "short_grass"]))
+                decor.rect.bottom = 600
+                decor.rect.centerx = (i*64) + (random.randint(0, 30) - 15)
+                self.platform_list.add(decor)
 
         for i in range(10):
             wall = Platform(64, 64, "wall")
